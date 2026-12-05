@@ -31,6 +31,18 @@ const projects = [
     tags: ["AI product metrics", "LLM evaluation", "AI safety", "Hallucination & escalation", "Multilingual NLP", "Eval-driven development"],
     description:
       "The problem: a WhatsApp booking bot for Indian dental clinics (Hindi/English) is only as good as its worst failure — a hallucinated slot, a misread intent, or worse, a bot casually dispensing medical advice. I built the full AI metrics framework (North Star: AI-Assisted Booking Completion Rate, laddered into Quality / Safety / Efficiency layers) and then the artifact that makes it real: a labeled golden-set eval dataset stratified to the production language mix (40% Hindi, 30% code-switched) so the bot can't ace an English-skewed dashboard and fail in Pune. The set is safety-weighted — intent, slot-filling, hallucination grounding, graceful escalation, and clinical-advice refusal — with a runnable grader enforcing the language guardrail. Building the eval surfaced a gap in my own metrics: a dental bot needs a dedicated Clinical-advice Refusal metric (never diagnose, never dose, redirect emergencies), which I then wrote back into the framework and launch gates. The PM motion on display: metrics → eval → caught a gap → closed it.",
+    link: "https://github.com/vatsl20/pm-dentist",
+  },
+  {
+    title: "PM Doc — Industry-Standard PM Document Co-Pilot",
+    outcome:
+      "Built a reusable Claude Code skill that probes for context, then generates 34 cross-team-ready PM document types in standard format — with first-class AI eval coverage",
+    role: "Built",
+    domain: "Developer Tools / AI",
+    tags: ["AI tooling", "PM systems", "LLM prompting", "AI evals", "Progressive disclosure", "Self-initiated"],
+    description:
+      "The problem: PM documents drift from industry standards, and AI products in particular ship with thin eval coverage — missing failure modes, no launch thresholds, overstated eval scope. I built PM Doc, a portable Claude Code skill that acts as a document co-pilot: it scans the working directory for context, probes with domain-specific questions until it has a clear picture, then generates the document in the exact headers and tables reviewers expect. It covers 34 doc types across discovery, prioritization, planning, AI-specific, and post-launch — including an AI Eval Spec that enumerates input edge cases, behavior failure modes (hallucination, sycophancy, over/under-refusal), safety scenarios with severity and thresholds, and a mandatory Limitations section. Architected for production: a lean entry file routes to per-document templates loaded on demand (progressive disclosure), so it stays fast regardless of coverage, and the whole folder drops into any project self-contained.",
+    link: "https://github.com/vatsla20/pm-doc",
   },
   {
     title: "Tenant Decommissioning Automation — Operational Risk Elimination",
@@ -84,6 +96,11 @@ export default function Projects() {
             <div className="chips d60">
               {project.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
             </div>
+            {project.link && (
+              <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
+                View repository →
+              </a>
+            )}
           </article>
         ))}
       </Rail>
